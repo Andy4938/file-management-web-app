@@ -1,0 +1,37 @@
+<p>
+  <label>&nbsp;</label>.
+</p>
+
+<div id="listView" *ngIf="showListView">
+  <div>
+    <label>My assignments: </label>
+    <select class="form-control" id="assignSelect" [(ngModel)]="selectedAssignment.id" (change)="onAssignmentChange()">
+      <option *ngFor="let a of assignments" [ngValue]="a.id">{{ a.name }}</option>
+    </select>
+  </div>
+
+  <ul class="submissions" *ngIf="showSubs">
+    <li class="title">
+      <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+      <label id="submitter" class="title">Submitter</label>
+      <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+      <label class="title">File</label>
+      <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+      <label class="title">Image</label>
+      <label class="title">Status</label>
+      <label class="title" *ngIf="isTeacher">Grade</label>
+    </li>
+    <li *ngFor="let sub of submissions">
+      <label id="user">{{sub.userName}}</label>
+      <button id="button" type="button" (click)="saveFile(sub.id)">{{sub.fileName}}</button>
+      <button id="button" type="button" (click)="showImage(sub.id)">{{sub.imageName}}</button>
+      <input id="status" class="assignment" [(ngModel)]="sub.status" (change)="onSubChange(sub.id)" />
+      <input id="grade" class="assignment" type="number" max="100" min="0" *ngIf="isTeacher" [(ngModel)]="sub.grade" (change)="onSubChange(sub.id)" />
+      <button id="saveButton" class="assignment" type="button" (click)="saveSubmission(sub.id)" *ngIf="subChanged[sub.id]">Save</button>
+    </li>
+  </ul>
+</div>
+<div id="imageView" *ngIf="showImageView">
+  <img src="{{imgData}}" alt="oops, where's my image?" style="display: block" />
+  <button type="button" (click)="showList()">Close</button>
+</div>

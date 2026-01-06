@@ -1,0 +1,33 @@
+<p><label>Create New Submission</label></p>
+
+<p><label></label></p>
+
+<ul class="submissions">
+  <li class="title">
+    <div>
+      <select class="form-control" id="assignSelect" [(ngModel)]="selectedAssignment.id">
+        <option *ngFor="let a of assignments" [ngValue]="a.id">{{ a.name }}</option>
+      </select>
+    </div>
+  </li>
+  <li>
+    <div class="dropZoneContainer">
+      <input type="file" id="attach_file" class="FileUpload" accept=".stl" (change)="onFileSelected($event)" />
+      <div class="dropZoneOverlay">{{ fileName || "Attach File" }}</div>
+    </div>
+  </li>
+  <li>
+    <div class="dropZoneContainer">
+      <input type="file" id="attach_image" class="FileUpload" accept=".jpg,.png" (change)="onImageSelected($event)" />
+      <div class="dropZoneOverlay">{{ imageName || "Attach Image" }}</div>
+    </div>
+  </li>
+  <li>
+    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+    <button type="button" (click)="submit()">Submit</button>
+  </li>
+</ul>
+
+<!--<div>
+  <img alt="" src="{{ fileName }}" />
+</div>-->

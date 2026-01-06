@@ -1,0 +1,10 @@
+<div *ngIf="falcon">
+  <h2>{{falcon.Name}} Details</h2>
+  <div><span>id: </span>{{falcon.Id}}</div>
+  <div>
+    <label for="falcon-name">Falcon name: </label>
+    <!--<input id="falcon-name" [(ngModel)]="falcon.Name" placeholder="Falcon name"/>-->
+  </div>
+  <button type="button" (click)="goBack()">go back</button>
+  <button type="button" (click)="save()">save</button>
+</div>

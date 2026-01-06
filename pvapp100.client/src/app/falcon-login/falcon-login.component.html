@@ -1,0 +1,25 @@
+<!--<h1 id="tableLabel">Welcome Falcons</h1>-->
+
+<div class="text-center">
+  <div id="UserLoginSection">
+    <fieldset>
+      <p>
+        <label>User Email:</label>
+        <input id="falcon-email" [(ngModel)]="falcon.email" placeholder="Falcon email" />
+      </p>
+      <p>
+        <label>Password:</label>
+        <input id="falcon-pw" [(ngModel)]="falcon.userPw" placeholder="Falcon password" />
+      </p>
+    </fieldset>
+    <div *ngIf="showError">
+      <p>
+        <label>Invalid login. Please try again.</label>
+      </p>
+    </div>
+    <p>
+      <button type="button" (click)="login()">Login</button>
+      <button type="button" (click)="toRegister()">Register</button>
+    </p>
+  </div>
+</div>

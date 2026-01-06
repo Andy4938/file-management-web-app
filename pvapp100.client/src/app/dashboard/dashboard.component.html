@@ -1,0 +1,9 @@
+<h2>Top Falcons</h2>
+<div class="falcones-menu">
+  <a *ngFor="let falcon of falcones"
+      routerLink="/detail/{{falcon.Id}}">
+      {{falcon.Name}}
+  </a>
+</div>
+
+<app-falcon-search></app-falcon-search>

@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@progress/kendo-file-saver": "^1.1.1",
+    "ag-grid-angular": "^31.3.2"
+  }
+}

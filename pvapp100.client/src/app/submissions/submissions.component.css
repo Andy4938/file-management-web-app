@@ -1,0 +1,58 @@
+label {
+  padding-right: 30px;
+  color: #435960;
+  font-weight: bold;
+  height: 200px;
+  width: 300px;
+  margin: 20px 40px 0px 40px;
+}
+
+#assignmentTitle {
+    padding-left: 60px;
+}
+
+li {
+    margin: 20px 0;
+}
+
+li.title {
+    background-color: lightblue;
+}
+
+label.title {
+    margin: 20px 50px 20px 10px;
+}
+
+ul {
+    list-style-type: none;
+    line-height: 30px;
+}
+
+button {
+  color: lightcoral;
+  font-weight: bold;
+  font-family: Verdana;
+}
+
+.assignment {
+  display: inline-block;
+  margin-left: 20px;
+  margin-right: 20px;
+  font-size: 15px;
+  width: 90px;
+  height: 30px;
+  font-family: Arial;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.teacherOnly {
+  display: inline-block;
+  margin-left: 10px;
+  margin-right: 10px;
+  width: 40px;
+  height: 30px;
+  font-family: Arial;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}

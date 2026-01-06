@@ -1,0 +1,21 @@
+<h2>My Falcons</h2>
+
+<div>
+  <label for="new-falcon">Falcon name: </label>
+  <input id="new-falcon" #falconName />
+
+  <!-- (click) passes input value to add() and then clears the input -->
+  <button type="button" class="add-button" (click)="add(falconName.value); falconName.value=''">
+    Add falcon
+  </button>
+</div>
+
+<ul class="falcones">
+  <li *ngFor="let falcon of falcones">
+    <a routerLink="/detail/{{falcon.Id}}">
+      <span class="badge">{{falcon.Id}}</span> {{falcon.Name}}
+    </a>
+    <button type="button" class="delete" title="delete falcon"
+      (click)="delete(falcon)">x</button>
+  </li>
+</ul>

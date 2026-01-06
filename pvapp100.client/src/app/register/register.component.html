@@ -1,0 +1,56 @@
+<div class="text-center">
+  <div id="Registration">
+    <fieldset>
+      <p>
+        <label>Name: </label>
+        <input id="name" [(ngModel)]="falcon.name" placeholder="Enter your name" style="margin-right: 40px;" />
+        <label>StudentID: </label>
+        <input id="id" [(ngModel)]="falcon.studentId" placeholder="Enter your Student ID" />
+      </p>
+      <p>
+        <label>Email: </label>
+        <input id="email" [(ngModel)]="falcon.email" placeholder="Enter your email" style="margin-right: 40px;" />
+        <label>Password: </label>
+        <input id="pw" [(ngModel)]="falcon.userPw" placeholder="Enter a password" />
+      </p>
+      <p>
+        <label>Class Code: </label>
+        <input id="classCode" [(ngModel)]="classCode" placeholder="Enter your class code" />
+      </p>
+    </fieldset>
+    <div *ngIf="showCodeError">
+      <p>
+        <label>Invalid Class Code. Please try again.</label>
+      </p>
+    </div>
+    <div *ngIf="showNameError">
+      <p>
+        <label>Invalid Name. Please try again.</label>
+      </p>
+    </div>
+    <div *ngIf="showIdError">
+      <p>
+        <label>Invalid ID. Your ID must be a number.</label>
+      </p>
+    </div>
+    <div *ngIf="showEmailError">
+      <p>
+        <label>Invalid Email. Please try again.</label>
+      </p>
+    </div>
+    <div *ngIf="showPasswordError">
+      <p>
+        <label>Invalid Password. Your password must be at least 6 characters long. Leading and trailing spaces are ignored.</label>
+      </p>
+    </div>
+    <div *ngIf="hasDuplicate">
+      <p>
+        <label>Either your Student ID or email address is already registered.</label>
+      </p>
+    </div>
+  </div>
+  <p>
+    <button type="button" (click)="toLogin()">Back to Login</button>
+    <button type="button" (click)="register()">Register</button>
+  </p>
+</div>

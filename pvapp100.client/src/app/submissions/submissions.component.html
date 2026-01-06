@@ -1,0 +1,27 @@
+<p>
+  <label>&nbsp;</label>.
+</p>
+
+<ul class="submissions">
+  <li class="title">
+    <label id="assignmentTitle" class="title">Assignment</label>
+    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+    <label class="title">File</label>
+    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+    <label class="title">Image</label>
+    <label class="title">Status</label>
+    <label class="title">Grade</label>
+    <button type="button" (click)="addSub()">+</button>
+  </li>
+  <li *ngFor="let sub of submissions">
+    <label id="name" class="assignment">{{sub.assignmentName}}</label>
+    <label id="fileName" class="assignment">{{sub.fileName}}</label>
+    <label id="imageName" class="assignment">{{sub.imageName}}</label>
+    <label id="status" class="assignment">{{sub.status}}</label>
+    <label id="grade" class="teacherOnly">{{sub.grade}}</label>
+  </li>
+</ul>
+
+<!--<ag-grid-angular [rowData]="submissions"
+                 [columnDefs]="colDef">
+</ag-grid-angular>-->
